@@ -2,12 +2,12 @@
   "date": "2026-12-05",
   "site": "https://potbreaker.com",
   "worker": "potbreaker",
-  "productionVersionId": "8d465429-31fe-4ee7-8482-6dba54ea9021",
-  "deploymentId": "482bb5fb-463a-427c-b165-5953ca6a671f",
+  "productionVersionId": "1c858687-7c2d-46f0-a413-8ccc7a1a9bc5",
+  "deploymentId": "3b5c1162-dab2-41aa-a2ee-5dffd1bdd261",
   "trafficPercentage": 100,
   "sourcePath": "cloudflare/worker.js",
   "source": "Cloudflare Workers content/v2",
   "notes": [
-    "Korean game-specific guides, beginner guidance and operator contact; D1 binding preserved."
+    "Game-specific and localized guides, basic ranking nickname screening, D1 retained."
   ]
 }

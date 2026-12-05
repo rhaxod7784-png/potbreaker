@@ -1,4 +1,4 @@
---7b881529aa0dd1e11b91100d998b8b947d6f354149f75f8853f5072be9f7
+--ad0ab2db2db7cb740f2ec43348d6cfe5c9630c0c9e79209641c46924c4b0
 Content-Disposition: form-data; name="worker.js"; filename="worker.js"
 Content-Type: application/javascript+module
 
@@ -4151,9 +4151,38 @@ worker_default.fetch=async function(request,env,ctx){
 
 
 
+/* Localized player guidance and server-side screening for ranking nicknames. */
+const PB_LOCAL_GUIDES_20261205={
+ en:{pot:['Pot Breaker RE guide','Navigate the office maze, avoid Director Keuda and throw pots. Use arrow keys or WASD to move, Space to attack and Shift to dash. On touch screens use the movement and action controls. Dash moves three squares and has a three-second cooldown. Watch your health and remaining pots, and plan an escape route around partitions.'],ginkgo:['Ginkgo Tree Breaker guide','Tap ripe yellow fruit during the 60-second round. Leaves break your combo; rotten fruit locks input for half a second. Tree states change every 3 seconds on Normal, 2 on Hard and 1 on Very Hard. Submit a nickname on the results screen if you want to enter the leaderboard.'],floor:['Floor Breaker guide','Four sides compete for the central king on an 11 by 11 board. Select a piece to see its moves and attacks. A pawn normally claims the king; protect its holder until the end of 30 rounds. If the king is unclaimed, play continues until someone claims it. Play against three AI opponents or take turns on one device.'],about:'Game guides and controls',privacy:'Privacy and contact'},
+ ja:{pot:['ポットブレイカー RE 遊び方','オフィスの迷路を進み、クダ部長を避けながら植木鉢を投げます。パソコンは矢印キーまたはWASDで移動、Spaceで攻撃、Shiftでダッシュ。タッチ画面では移動とアクションのボタンを使います。ダッシュは3マス移動し、再使用まで3秒です。'],ginkgo:['ギンコツリーブレイカー 遊び方','60秒の間、黄色い実をタップします。葉は連続成功を止め、腐った実は0.5秒間操作を止めます。木の状態はノーマル3秒、ハード2秒、ベリーハード1秒ごとに変化します。結果画面からランキングに登録できます。'],floor:['フロアブレイカー 遊び方','11×11の盤面で4陣営が中央の王を争います。駒を選ぶと移動先と攻撃先が表示されます。通常はポーンで王を取り、30周終了時まで守ります。王が空いている場合は誰かが取るまで延長します。AI対戦または同じ端末で4人交代で遊べます。'],about:'ゲームガイド',privacy:'プライバシーと連絡先'},
+ zh:{pot:['POT BREAKER RE 玩法','在办公室迷宫中移动，躲避部长并投掷花盆。电脑使用方向键或 WASD 移动、空格攻击、Shift 冲刺；触屏使用移动和操作按钮。冲刺移动三格，冷却时间为三秒。注意生命值、花盆数量和隔板之间的退路。'],ginkgo:['银杏树破坏者玩法','在60秒内点击黄色果实。点击树叶会中断连击，点击腐烂果实会锁定操作0.5秒。普通、困难、超难的树木状态分别每3秒、2秒、1秒变化。结束后可选择输入昵称并提交排行榜。'],floor:['地板破坏者玩法','四个阵营在11×11棋盘上争夺中央的王。选中棋子可查看移动和攻击位置。通常由兵夺取王，并在30轮结束时守住；若王无人持有，则延长到有人夺取为止。可对战三个AI，也可四人共用一台设备轮流游玩。'],about:'游戏指南',privacy:'隐私与联系'}
+};
+const __pbLanguageAndModerationFetch=worker_default.fetch;
+worker_default.fetch=async function(request,env,ctx){
+ const path=new URL(request.url).pathname;
+ if(request.method==='POST'&&(path==='/api/rankings'||path==='/api/ginkgo/finish')){
+  let body;try{body=await request.clone().json()}catch{}
+  if(typeof body?.nickname==='string'){
+   const name=body.nickname.normalize('NFKC').toLowerCase().replace(/[\s._\-]/g,'');
+   if(/[\x00-\x1f\x7f<>]/.test(body.nickname)||/(씨발|시발|병신|개새끼|fuck|shit|nigger)/i.test(name))return Response.json({error:'부적절한 닉네임은 사용할 수 없습니다. 다른 닉네임을 입력해 주세요.'},{status:400,headers:{'cache-control':'no-store'}});
+  }
+ }
+ const response=await __pbLanguageAndModerationFetch.call(worker_default,request,env,ctx);
+ const match=/^\/(en|ja|zh)\/?$/.exec(path)||/^\/ginkgo\/(en|ja|zh)\/?$/.exec(path);
+ if(request.method!=='GET'||!match||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
+ const lang=match[1],guide=PB_LOCAL_GUIDES_20261205[lang],isGinkgo=path.startsWith('/ginkgo/'),item=guide[isGinkgo?'ginkgo':'pot'];
+ let html=await response.text();if(!html.includes('</body>')||html.includes('id="pb-local-guide"'))return new Response(html,response);
+ const root=lang==='ko'?'':`/${lang}`,about=`${root}/about`,privacy=`${root}/privacy`;
+ const content=`<section id="pb-local-guide" lang="${lang}"><h2>${item[0]}</h2><p>${item[1]}</p><p><a href="${about}">${guide.about}</a> · <a href="${privacy}">${guide.privacy}</a></p></section>`;
+ html=html.replace('</head>','<style>#pb-local-guide{max-width:960px;margin:24px auto;padding:22px;border:2px solid #8da8cd;border-radius:18px;background:#fffdf8;color:#29365c;line-height:1.65;font-family:system-ui,sans-serif}body.is-playing #pb-local-guide{display:none!important}</style></head>').replace('</body>',content+'</body>');
+ const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');return new Response(html,{status:response.status,statusText:response.statusText,headers});
+};
+
+
+
 export {
   worker_default as default
 };
 //# sourceMappingURL=worker.js.map
 
---7b881529aa0dd1e11b91100d998b8b947d6f354149f75f8853f5072be9f7--
+--ad0ab2db2db7cb740f2ec43348d6cfe5c9630c0c9e79209641c46924c4b0--
