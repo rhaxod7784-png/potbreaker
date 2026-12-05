@@ -1,4 +1,4 @@
---5f8b0f9c9d85359e5ea7e018bc2f4bea90689643fa6d157066881a81e377
+--c82da5a331b906e32ad589fc2416b61694615533438fbedd4283dcdc0673
 Content-Disposition: form-data; name="worker.js"; filename="worker.js"
 Content-Type: application/javascript+module
 
@@ -4116,9 +4116,25 @@ worker_default.fetch=async function(request,env,ctx){
 const __pbVerifyFetch=worker_default.fetch;
 worker_default.fetch=function(request,env,ctx){if(new URL(request.url).pathname==="/google8d10f9aa7ec4e803.html"&&(request.method==="GET"||request.method==="HEAD"))return new Response(request.method==="HEAD"?null:"google-site-verification: google8d10f9aa7ec4e803.html\r\n",{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"}});return __pbVerifyFetch.call(worker_default,request,env,ctx)};
 
+/* Provide additional Korean help without changing game or ranking logic. */
+const PB_REVIEW_GUIDE_20261205 = `<section class="guide" id="beginner-help"><h2>처음 시작하는 분을 위한 안내</h2><h3>게임이 바로 시작되지 않나요?</h3><p>게임을 선택하고 게임 시작 버튼을 누른 뒤 안내 화면에서 난이도를 선택하세요. 게임 준비 중에는 잠시 기다려 주세요. 연결이 불안정하면 다시 불러온 뒤 시도할 수 있습니다. 진행 중인 게임 기록은 사라질 수 있습니다.</p><h3>폿 브레이커: 움직이기 전에 탈출로를 확인하세요</h3><p>파티션은 이동과 공격 방향을 제한합니다. 먼저 통로와 막다른 곳을 확인하고, 크다 부장과 거리를 유지하며 화분을 던질 수 있는 방향을 찾으세요. 대시는 세 칸을 이동하며 사용 후 3초의 재사용 시간이 있습니다. 화면에 표시된 체력과 남은 화분도 함께 살펴보세요.</p><h3>깅코트리: 열매의 상태를 보고 누르세요</h3><p>노란 열매를 연속으로 맞히면 콤보에 따라 점수가 올라갑니다. 나뭇잎을 누르면 콤보가 끊기고, 썩은 열매를 누르면 0.5초 동안 입력이 잠깁니다. 난이도가 높아질수록 나무 상태가 더 빠르게 바뀌므로, 연속 터치보다 열매의 현재 모습을 확인하는 것이 중요합니다.</p><h3>플로어 브레이커: 왕을 얻은 뒤에도 지키세요</h3><p>중앙의 왕을 폰으로 차지하고 30바퀴가 끝날 때까지 보유하는 것이 목표입니다. 왕을 가진 말이 공격받으면 왕이 중앙으로 돌아갈 수 있으니 주변 말을 이용해 보호하세요. 각 말의 이동과 공격 방식은 위의 표에서 확인할 수 있습니다.</p><h3>랭킹은 어떻게 등록하나요?</h3><p>폿 브레이커와 깅코트리의 기록은 게임 종료 후 결과 화면에서 닉네임을 입력하고 등록을 선택합니다. 등록은 자동으로 이루어지지 않습니다. 플로어 브레이커는 랭킹 등록을 제공하지 않습니다.</p></section><section class="guide" id="service-contact"><h2>서비스 소개와 문의</h2><p>CBZP 폿브레이커는 기묘와 크다 등 같은 세계관의 캐릭터가 등장하는 브라우저 게임 모음입니다. 게임마다 다른 조작과 목표를 제공하며, 별도 설치 없이 이용할 수 있습니다.</p><p>게임 오류나 개인정보 관련 문의는 <a href="mailto:rhaxod7784@gmail.com">rhaxod7784@gmail.com</a>으로 보내 주세요. 개인정보 처리 내용과 광고 안내는 <a href="/privacy">개인정보 및 광고 안내</a>에서 확인할 수 있습니다.</p></section>`;
+const __pbContentReviewFetch20261205 = worker_default.fetch;
+worker_default.fetch = async function(request, env, ctx) {
+  const response = await __pbContentReviewFetch20261205.call(worker_default, request, env, ctx);
+  const path = new URL(request.url).pathname;
+  if (request.method !== 'GET' || response.status !== 200 || !response.headers.get('content-type')?.includes('text/html') || !['/','/about','/ginkgo','/floor'].includes(path)) return response;
+  let html = await response.text();
+  html = html.replace(/,?\s*user-scalable\s*=\s*no/gi, '');
+  if (path === '/about' && !html.includes('id="beginner-help"') && html.includes('</main>')) html = html.replace('</main>', PB_REVIEW_GUIDE_20261205 + '</main>');
+  const headers = new Headers(response.headers); headers.delete('content-length'); headers.delete('etag');
+  return new Response(html, {status:response.status, statusText:response.statusText, headers});
+};
+
+
+
 export {
   worker_default as default
 };
 //# sourceMappingURL=worker.js.map
 
---5f8b0f9c9d85359e5ea7e018bc2f4bea90689643fa6d157066881a81e377--
+--c82da5a331b906e32ad589fc2416b61694615533438fbedd4283dcdc0673--

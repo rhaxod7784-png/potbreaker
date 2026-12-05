@@ -2,12 +2,13 @@
   "date": "2026-12-05",
   "site": "https://potbreaker.com",
   "worker": "potbreaker",
-  "productionVersionId": "72d8f221-a346-4900-a0a8-e2b1bc253b68",
-  "deploymentId": "90e757a0-8e1d-41c3-ab7e-e6836cf03fef",
+  "productionVersionId": "88979162-6f85-4bd6-96f8-35e11ee01138",
+  "deploymentId": "e549d0a7-4e00-47a6-92ba-dffa8e86230f",
   "trafficPercentage": 100,
   "sourcePath": "cloudflare/worker.js",
   "source": "Cloudflare Workers content/v2",
   "notes": [
-    "Google verification endpoint added; POTBREAKER_DB binding retained."
+    "Korean beginner guide and service contact enhanced; viewport zoom restrictions removed on key Korean game pages.",
+    "POTBREAKER_DB binding retained."
   ]
 }
