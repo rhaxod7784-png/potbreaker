@@ -3,8 +3,8 @@
 `cloudflare/worker.js`는 Cloudflare 운영 Worker의 content/v2 보관본입니다.
 
 - 기준 날짜: 2026-12-05
-- 운영 버전: `1c858687-7c2d-46f0-a413-8ccc7a1a9bc5`
-- 배포 ID: `3b5c1162-dab2-41aa-a2ee-5dffd1bdd261`
+- 운영 버전: `4781b63f-95cf-4fc3-a9a7-cf0c5b534325`
+- 배포 ID: `b39d1c25-018a-4721-9b95-c39161e26db7`
 - 트래픽: 100%
 - D1 바인딩: `POTBREAKER_DB`
 

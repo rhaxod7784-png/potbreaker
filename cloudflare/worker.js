@@ -1,4 +1,4 @@
---ad0ab2db2db7cb740f2ec43348d6cfe5c9630c0c9e79209641c46924c4b0
+--c37ecd714fe698e488e785556911bf5e9162b3bbfa85d0c324599135b406
 Content-Disposition: form-data; name="worker.js"; filename="worker.js"
 Content-Type: application/javascript+module
 
@@ -4180,9 +4180,23 @@ worker_default.fetch=async function(request,env,ctx){
 
 
 
+/* Keep the Ginkgo introduction usable on narrow portrait viewports with a fine pointer. */
+const __pbNarrowGinkgoFetch=worker_default.fetch;
+worker_default.fetch=async function(request,env,ctx){
+ const response=await __pbNarrowGinkgoFetch.call(worker_default,request,env,ctx);
+ const path=new URL(request.url).pathname;
+ if(request.method!=='GET'||!/^\/ginkgo(?:\/(?:en|ja|zh))?\/?$/.test(path)||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
+ let html=await response.text();
+ const css='<style id="pb-narrow-ginkgo-fix">@media(max-width:700px) and (orientation:portrait) and (pointer:fine){body.is-ginkgo-subview:not(.is-playing) .site-footer,body.is-ginkgo-subview:not(.is-playing) .pb-extra-help,body.is-ginkgo-subview:not(.is-playing) #pb-local-guide{display:none!important}body.is-ginkgo-subview:not(.is-playing) .viewport{height:auto!important;min-height:0;overflow:visible!important}body.is-ginkgo-subview:not(.is-playing) .stage{width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important}body.is-ginkgo-subview:not(.is-playing) .container{position:relative!important;height:auto!important;overflow:visible!important}body.is-ginkgo-subview:not(.is-playing) .intro-screen:not([hidden]){position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:12px!important}body.is-ginkgo-subview:not(.is-playing) .intro-layout{height:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}body.is-ginkgo-subview:not(.is-playing) .intro-art{height:auto!important;max-height:none!important}body.is-ginkgo-subview:not(.is-playing) .intro-comic-image{height:auto!important;max-height:none!important}body.is-ginkgo-subview:not(.is-playing) .intro-panel{height:auto!important;max-height:none!important;overflow:visible!important;padding:16px!important}}</style>';
+ if(!html.includes('</head>')||html.includes('id="pb-narrow-ginkgo-fix"'))return new Response(html,response);
+ html=html.replace('</head>',css+'</head>');const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');return new Response(html,{status:response.status,statusText:response.statusText,headers});
+};
+
+
+
 export {
   worker_default as default
 };
 //# sourceMappingURL=worker.js.map
 
---ad0ab2db2db7cb740f2ec43348d6cfe5c9630c0c9e79209641c46924c4b0--
+--c37ecd714fe698e488e785556911bf5e9162b3bbfa85d0c324599135b406--

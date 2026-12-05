@@ -2,12 +2,12 @@
   "date": "2026-12-05",
   "site": "https://potbreaker.com",
   "worker": "potbreaker",
-  "productionVersionId": "1c858687-7c2d-46f0-a413-8ccc7a1a9bc5",
-  "deploymentId": "3b5c1162-dab2-41aa-a2ee-5dffd1bdd261",
+  "productionVersionId": "4781b63f-95cf-4fc3-a9a7-cf0c5b534325",
+  "deploymentId": "b39d1c25-018a-4721-9b95-c39161e26db7",
   "trafficPercentage": 100,
   "sourcePath": "cloudflare/worker.js",
   "source": "Cloudflare Workers content/v2",
   "notes": [
-    "Game-specific and localized guides, basic ranking nickname screening, D1 retained."
+    "Localized game guides, ranking nickname screening, narrow portrait introduction fix; D1 retained."
   ]
 }
