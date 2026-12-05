@@ -1,19 +1,11 @@
 # potbreaker 운영 소스 기준
 
-`cloudflare/worker.js`는 Cloudflare에서 실제로 100% 트래픽을 처리하는 `potbreaker` Worker의 보관본이다.
+`cloudflare/worker.js`는 Cloudflare 운영 Worker의 content/v2 보관본입니다.
 
-## 동기화 기준
-
-- 운영 Worker: `potbreaker`
-- 기준 날짜: 2026-11-22
-- 운영 버전: `08757b49-72a4-4f45-8907-09ba4dc63001`
-- 배포 ID: `d50957bb-f854-4be5-a396-3ce017625a74`
+- 기준 날짜: 2026-12-05
+- 운영 버전: `72d8f221-a346-4900-a0a8-e2b1bc253b68`
+- 배포 ID: `90e757a0-8e1d-41c3-ab7e-e6836cf03fef`
 - 트래픽: 100%
 - D1 바인딩: `POTBREAKER_DB`
 
-## 안전 규칙
-
-1. 운영 변경은 항상 이 파일을 기준으로 만든다.
-2. 이전 `scripts/build_worker.py`와 `web/`의 초기 게임 소스는 역사 보관물이다. 운영 Worker를 다시 생성하거나 배포하는 데 사용하지 않는다.
-3. Cloudflare API의 `content/v2`에서 실제 Worker를 다시 내려받은 뒤 해시와 버전을 기록해 동기화 상태를 확인한다.
-4. 배포 전에는 새 버전을 업로드만 하고, 게임·랭킹·D1 바인딩을 검증한 후 배포 비율을 변경한다.
+운영 변경은 현재 운영본을 기준으로 하며, 이전 `scripts/build_worker.py`와 `web/` 초기 소스로 운영 Worker를 다시 생성하지 않습니다. content/v2는 multipart 포장을 포함하므로 동기화 비교 시 실제 모듈 내용을 비교합니다.

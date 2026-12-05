@@ -1,4 +1,4 @@
---486d01a05b6468aeb038ef9568d44b617fe051df9df9072550f389dfecbf
+--5f8b0f9c9d85359e5ea7e018bc2f4bea90689643fa6d157066881a81e377
 Content-Disposition: form-data; name="worker.js"; filename="worker.js"
 Content-Type: application/javascript+module
 
@@ -4112,9 +4112,13 @@ worker_default.fetch=async function(request,env,ctx){
   const headers=new Headers(response.headers);headers.delete("content-length");headers.delete("etag");headers.set("cache-control","no-store, max-age=0");
   return new Response(html,{status:response.status,statusText:response.statusText,headers});
 };
+/* Google site ownership verification */
+const __pbVerifyFetch=worker_default.fetch;
+worker_default.fetch=function(request,env,ctx){if(new URL(request.url).pathname==="/google8d10f9aa7ec4e803.html"&&(request.method==="GET"||request.method==="HEAD"))return new Response(request.method==="HEAD"?null:"google-site-verification: google8d10f9aa7ec4e803.html\r\n",{headers:{"content-type":"text/html; charset=utf-8","cache-control":"public, max-age=300"}});return __pbVerifyFetch.call(worker_default,request,env,ctx)};
+
 export {
   worker_default as default
 };
 //# sourceMappingURL=worker.js.map
 
---486d01a05b6468aeb038ef9568d44b617fe051df9df9072550f389dfecbf--
+--5f8b0f9c9d85359e5ea7e018bc2f4bea90689643fa6d157066881a81e377--

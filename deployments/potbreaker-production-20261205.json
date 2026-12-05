@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-05",
+  "site": "https://potbreaker.com",
+  "worker": "potbreaker",
+  "productionVersionId": "72d8f221-a346-4900-a0a8-e2b1bc253b68",
+  "deploymentId": "90e757a0-8e1d-41c3-ab7e-e6836cf03fef",
+  "trafficPercentage": 100,
+  "sourcePath": "cloudflare/worker.js",
+  "source": "Cloudflare Workers content/v2",
+  "notes": [
+    "Google verification endpoint added; POTBREAKER_DB binding retained."
+  ]
+}
