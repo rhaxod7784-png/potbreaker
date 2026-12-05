@@ -1,4 +1,4 @@
---c82da5a331b906e32ad589fc2416b61694615533438fbedd4283dcdc0673
+--7b881529aa0dd1e11b91100d998b8b947d6f354149f75f8853f5072be9f7
 Content-Disposition: form-data; name="worker.js"; filename="worker.js"
 Content-Type: application/javascript+module
 
@@ -4132,9 +4132,28 @@ worker_default.fetch = async function(request, env, ctx) {
 
 
 
+/* Korean, static game-specific help, available before gameplay. */
+const PB_GAME_GUIDES_20261205 = {
+  '/': `<section class="pb-extra-help" aria-labelledby="pb-extra-title"><h2 id="pb-extra-title">폿 브레이커 RE 플레이 가이드</h2><p>사무실 미로에서 기묘를 움직여 크다 부장을 피해 화분을 던지는 게임입니다. 게임 시작을 누르면 스토리와 난이도 선택 화면이 나오며, 사무실로 입장하면 대결이 시작됩니다.</p><h3>조작과 기본 전략</h3><p>컴퓨터에서는 방향키 또는 WASD로 이동하고 Space로 화분을 던지며 Shift로 대시합니다. 터치 화면에서는 이동 방향을 누르고 공격·대시 버튼을 이용합니다. 대시는 세 칸을 이동하며 사용 후 3초의 재사용 시간이 있습니다. 파티션에 막힐 수 있으니 이동 방향과 퇴로를 먼저 살펴보세요.</p><p>왼쪽 상태 표시에서 기묘의 체력과 화분 수를 확인하고, 상대의 위치와 공격 방향을 살펴 거리를 유지하세요. 막다른 길에 몰리기 전에 대시할 방향을 확보하는 것이 유리합니다.</p><h3>게임이 끝나면</h3><p>결과 화면에서 원하는 경우 닉네임을 입력해 랭킹에 등록할 수 있습니다. 게임 조작과 다른 게임의 규칙은 <a href="/about">전체 게임 가이드</a>에서 확인하세요.</p></section>`,
+  '/ginkgo': `<section class="pb-extra-help" aria-labelledby="pb-extra-title"><h2 id="pb-extra-title">깅코트리 브레이커 플레이 가이드</h2><p>60초 동안 노란 은행 열매를 골라 점수를 모으는 게임입니다. 시작 화면에서 난이도를 선택한 뒤 은행나무로 출근 버튼을 누르세요.</p><h3>어떤 나무를 눌러야 하나요?</h3><p>노란 열매를 누르면 점수와 연속 성공 횟수가 올라갑니다. 잎을 누르면 연속 성공이 끊기고, 썩은 열매를 누르면 0.5초 동안 입력할 수 없습니다. 나무의 상태가 계속 바뀌므로 지금 화면에 보이는 열매를 확인하고 누르세요.</p><h3>난이도와 점수</h3><p>나무 상태는 노멀에서 3초, 하드에서 2초, 베리 하드에서 1초 간격으로 바뀝니다. 연속 성공 점수는 노멀 1·2·3점, 하드 2·4·6점, 베리 하드 3·6·9점 순으로 늘어납니다.</p><p>게임이 끝나면 결과 화면에서 닉네임을 입력해 랭킹에 등록할 수 있습니다. <a href="/about#ginkgo">전체 가이드에서 자세히 보기</a></p></section>`,
+  '/floor': `<section class="pb-extra-help" aria-labelledby="pb-extra-title"><h2 id="pb-extra-title">플로어 브레이커 플레이 가이드</h2><p>11×11 게임판에서 네 진영이 중앙의 왕을 차지하고 지키는 난투 체스입니다. AI 세 진영과 대전하거나 같은 기기에서 네 명이 차례로 플레이할 수 있습니다.</p><h3>한 차례의 진행</h3><p>내 말을 선택하면 이동 가능한 칸과 공격 가능한 칸이 표시됩니다. 한 차례에는 말 하나를 움직이며, 행동 제한 시간은 10초입니다. 화면의 차례 표시와 남은 바퀴를 확인하세요.</p><h3>왕을 얻고 지키기</h3><p>중앙의 왕은 보통 폰으로 차지합니다. 30바퀴가 끝났을 때 왕을 보유한 진영이 승리하며, 왕이 비어 있으면 누군가 차지할 때까지 연장됩니다. 왕을 가진 말이 공격받으면 왕이 중앙으로 돌아갈 수 있으므로 주변 말을 이용해 지키세요.</p><p>폰·나이트·퀸의 이동과 공격 범위 및 캐릭터 능력은 <a href="/about#floor">전체 게임 가이드</a>에서 확인할 수 있습니다.</p></section>`
+};
+const __pbGameGuideFetch20261205=worker_default.fetch;
+worker_default.fetch=async function(request,env,ctx){
+ const response=await __pbGameGuideFetch20261205.call(worker_default,request,env,ctx);
+ const path=new URL(request.url).pathname,guide=PB_GAME_GUIDES_20261205[path];
+ if(request.method!=='GET'||!guide||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
+ let html=await response.text();if(html.includes('id="pb-extra-title"')||!html.includes('</body>'))return new Response(html,response);
+ const style='<style>.pb-extra-help{max-width:960px;margin:24px auto;padding:22px;border:2px solid #8da8cd;border-radius:18px;background:#fffdf8;color:#29365c;line-height:1.65;font-family:system-ui,sans-serif}.pb-extra-help h2,.pb-extra-help h3{line-height:1.3}.pb-extra-help a{color:#27518d}body.is-playing .pb-extra-help{display:none!important}</style>';
+ html=html.replace('</head>',style+'</head>').replace('</body>',guide+'</body>');
+ const headers=new Headers(response.headers);headers.delete('content-length');headers.delete('etag');return new Response(html,{status:response.status,statusText:response.statusText,headers});
+};
+
+
+
 export {
   worker_default as default
 };
 //# sourceMappingURL=worker.js.map
 
---c82da5a331b906e32ad589fc2416b61694615533438fbedd4283dcdc0673--
+--7b881529aa0dd1e11b91100d998b8b947d6f354149f75f8853f5072be9f7--
