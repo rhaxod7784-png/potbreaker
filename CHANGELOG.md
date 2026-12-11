@@ -6,6 +6,31 @@ POT BREAKER의 정규 버전 기록입니다.
 
 ---
 
+## Unreleased — 게임 밸런스·모바일 QA (2026-12-11, `game-balance-mobile-qa` 브랜치, 아직 배포 전)
+
+### Changed
+- 보스 정면 사각 제거: `_sees_player` 시야를 5°–155°에서 0°–155°로 변경.
+- 방향패드를 중심 기준 `atan2` 4-sector 판정으로 변경(드래그 방향 전환, 외곽 허용 반경 R+12px).
+- 방향패드 버튼 최소 48px(`clamp(48px, 8vw, 72px)`), 배경 반투명(`rgba(255,255,255,.5)`).
+- `user-scalable=no` 제거, safe-area 반영, 도움말 700px 이하에서 숨김.
+- Pyodide 타이틀 진입 시 프리로드, 로더 단계 문구와 재시도 버튼 추가.
+
+### Fixed
+- 피격 시 붉은 비네트 피드백 추가(화면 흔들림 없음).
+- 종료 화면 잔상: ending 타이머 저장·취소, generation 토큰, `launch()` 중복 호출 가드,
+  시작 시 입력·조준 상태 초기화.
+- 멀티터치 해제 버그: `pointerId` 추적, `visibilitychange`/`pagehide` 입력 해제.
+- 루프 스텝 상한 3→5, 시야 그리기 −155°~+155°로 수정.
+
+### Notes
+- HP·난이도·아이템 시스템(이슈 #1)은 코드에 존재하지 않아 이번 변경에 포함하지 않았습니다.
+  별도 설계가 필요합니다.
+- 엔진·UI JS 수정은 라이브 Worker 번들에 오버레이로 올릴 수 없습니다.
+  라이브에 올릴 수 있는 것은 표면 CSS 오버레이(`cloudflare/game-balance-mobile-qa-20261211.js`)뿐입니다.
+  자세한 내용은 `docs/game-balance-mobile-qa-20261211.md`를 보세요.
+
+---
+
 ## v0.16.0 — Android 설치 패키징
 
 **Release type:** MINOR  
