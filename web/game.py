@@ -39,6 +39,7 @@ class PotBreaker:
         self.player_move_cd = 0.0
         self.boss_move_cd = 0.4
         self.alert = 0.0
+        self.hit = False
         self.last_seen = None
         self.bell = 0.0
         self.notice = '크다 부장의 시야를 피해 이동하세요.'
@@ -99,7 +100,7 @@ class PotBreaker:
         dx, dy = self.player[0] - self.boss[0], self.player[1] - self.boss[1]
         theta = abs(math.degrees(math.atan2(self.boss_face[0]*dy-self.boss_face[1]*dx,
                                              self.boss_face[0]*dx+self.boss_face[1]*dy)))
-        return 5 <= theta <= 155
+        return 0 <= theta <= 155
 
     def _pickups(self):
         for who, cap, attr in ((self.player, 1, 'ammo'), (self.boss, 2, 'boss_ammo')):
@@ -195,6 +196,8 @@ class PotBreaker:
                 continue
             target = self.player if p['boss'] else self.boss
             if distance((p['x'],p['y']),target) < .56:
+                if p['boss']:
+                    self.hit = True
                 self.phase = 'lose' if p['boss'] else 'win'
                 self.projectiles.clear()
                 break
@@ -247,7 +250,7 @@ class PotBreaker:
             'face':self.face,'boss_face':self.boss_face,'walls':list(self.walls),'pots':self.pots,
             'ammo':self.ammo,'boss_ammo':self.boss_ammo,'stacks':int(self.jump_stacks),
             'jump_progress':round(self.jump_stacks%1,2),'boss_cd':round(self.boss_jump_cd,1),
-            'bell':self.bell>0,'notice':self.notice if self.notice_time else '',
+            'bell':self.bell>0,'hit':self.hit,'notice':self.notice if self.notice_time else '',
             'projectiles':self.projectiles,'vision_radius':3.4},ensure_ascii=False)
 
 if __name__ == '__main__' and not globals().get('IN_BROWSER', False):
