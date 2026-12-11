@@ -6,6 +6,58 @@ POT BREAKER의 정규 버전 기록입니다.
 
 ---
 
+## v1.0.94 — AdSense P0: 가치 없는 콘텐츠 대응 (배포 전)
+
+**Release type:** MINOR  
+**Date:** 2026-12-11
+
+### Changed
+- 문의 페이지(`/contact`) 신설: 이메일 rhaxod7784@gmail.com, mailto 폼, 문의 안내.
+- 오리지널 한국어 장문 페이지 8개 추가: 심화 공략 4개(`/guide/pot-breaker-re`, `/guide/ginkgo`, `/guide/floor`, `/guide/strategy`), 세계관(`/world`), 자주 묻는 질문(`/faq`), 업데이트 노트(`/updates`), 문의(`/contact`).
+- 광고 스크립트(ca-pub-7687564326575687)를 게임 소개·가이드·문의 페이지에서 조건 없이 로드하도록 변경. 게임 플레이 화면과 개인정보 안내 페이지에서는 로드하지 않음.
+- 사이트맵(`/sitemap.xml`, `/sitemap.txt`)에 새 URL 8개 추가. 내비게이션에 문의하기 링크, `/about`에 심화 가이드 허브, 홈에 가이드 링크 모음 추가.
+- `/privacy` 한국어 광고 문구를 실제 동작에 맞게 수정하고 최종 갱신일을 2026-12-11로 변경.
+- 버전 표기를 라이브 기준 v1.0.94로 통일 (README, `web/index.html`, `/health`).
+
+### Fixed
+- `/contact` 404 해결.
+- `web/index.html`·README의 v1.0.0 표기와 라이브 v1.0.93 사이의 버전 불일치 정리.
+
+### Code
+- `cloudflare/adsense-p0-20261211.js` (오버레이 델타, `worker_default.fetch` 래핑)
+- `scripts/restore_potbreaker_worker_v1_0_94.py` (기준본 검증 후 `production-v1.0.94.js` 생성)
+- `cloudflare/adsense-p0-DEPLOY.md` (배포 절차와 확인 체크리스트)
+- `docs/content/*.md` (페이지 원문 8개)
+- `docs/adsense-p0-low-value-content.md` (변경 요약과 남은 일)
+
+### Reason
+- AdSense 심사 거절 사유가 "가치 없는 콘텐츠"였기 때문에, 게임만 있는 사이트에 읽을 콘텐츠와 문의 경로를 추가하기 위해 변경.
+
+### Compatibility
+- 게임 로직, 랭킹, D1 바인딩 변경 없음.
+- 이 변경은 아직 라이브에 배포되지 않음. 배포 절차는 `cloudflare/adsense-p0-DEPLOY.md` 참조.
+
+---
+
+## v1.0.88–v1.0.93 — 웹 RE 기준선에서 라이브 v1.0.93까지
+
+**Release type:** 기록 정리  
+**Date:** 2026-11-02–2026-12-05
+
+### Changed
+- v1.0.88: 웹 RE 기준선 (이슈 #2, #7에서 언급하는 기준 버전).
+- 2026-11-02: Cloudflare Worker v184 배포.
+- 2026-11-10: SEO·접근성 개선 (Worker v216–v218): 인라인 이미지 분리, 깅코트리 제목 구조 정리, 게임 소개 다국어 가이드와 hreflang 확장.
+- 2026-11-16: 모바일 UI 개선 (방향 패드·액션 버튼 복원, 게임 전환 탭 숨김).
+- 2026-11-22: 운영 기준본 동기화 — GitHub `cloudflare/worker.js`를 실제 운영 Worker와 일치시킴. 애드센스 기술 패치, 운영자·개인정보 문의 정보, 게임 시작 헤더 숨김, 깅코트리 탭 안정화 포함.
+- 2026-12-05: v1.0.93 (Cloudflare Worker #239) 배포. 현지화된 게임 가이드, 화면별 랭킹 닉네임 검사, 좁은 세로 화면 깅코트리 소개 겹침 수정.
+
+### Notes
+- v1.0.89–v1.0.92의 개별 앱 버전별 변경 내역은 기록이 없어 이 항목에 따로 적지 않았다. 배포 기록은 `deployments/` 참조.
+- 이 구간의 상세 변경은 `deployments/potbreaker-v216.json`~`potbreaker-v220.json`, `deployments/potbreaker-production-20261122.json`, `deployments/potbreaker-production-20261205.json` 참조.
+
+---
+
 ## v0.16.0 — Android 설치 패키징
 
 **Release type:** MINOR  
