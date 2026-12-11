@@ -1,6 +1,8 @@
-# POT BREAKER RE : CBZP — v1.0.0
+# POT BREAKER RE : CBZP — v1.0.94
 
-> **운영 기준본:** `cloudflare/worker.js`는 2026-11-22에 Cloudflare에서 내려받은 실제 운영 Worker와 일치합니다. 이전 `scripts/build_worker.py`는 보관된 초기 버전을 생성하므로 운영 배포에 사용하지 마세요. 운영 동기화·검증 방법은 [`docs/production-source-of-truth.md`](docs/production-source-of-truth.md)를 따릅니다.
+> **운영 기준본:** `cloudflare/worker.js`는 2026-12-05에 Cloudflare에서 내려받은 실제 운영 Worker(버전 #239, 앱 v1.0.93)와 일치합니다. 이전 `scripts/build_worker.py`는 보관된 초기 버전을 생성하므로 운영 배포에 사용하지 마세요. 운영 동기화·검증 방법은 [`docs/production-source-of-truth.md`](docs/production-source-of-truth.md)를 따릅니다.
+>
+> **AdSense P0 v1.0.94 (2026-12-11, 배포 전):** 브랜치 `adsense-p0-low-value-content`에서 문의 페이지와 심화 공략·세계관·FAQ·업데이트 노트 8개 페이지를 추가하고, 정보성 페이지에 광고 스크립트를 조건 없이 로드하도록 했습니다. 패치는 `cloudflare/adsense-p0-20261211.js`이며, 배포 절차는 [`cloudflare/adsense-p0-DEPLOY.md`](cloudflare/adsense-p0-DEPLOY.md)를 따르세요. 자세한 내용은 [`docs/adsense-p0-low-value-content.md`](docs/adsense-p0-low-value-content.md)를 확인하세요.
 
 **CBZP 세계관의 사무실 미로 추격 게임.** 플레이어인 기묘가 NPC 크다 부장의 시야를 피하고 화분을 던져 먼저 명중시키면 승리합니다.
 
@@ -10,13 +12,22 @@
 - **게임 조작:** 스마트폰 가로 화면 터치 / PC 방향키·WASD, Shift(벽 넘기), Space(화분 투척)
 - **핵심:** 기묘 5초당 스택 1(최대 3), 크다 부장 화분 보유 시 벽 최대 3개 돌파·15초 재사용 대기, 파티션 시야 차단 없음, 바닥 화분 3개 항시 유지
 - **테스트:** `python web/game.py` 및 `python -m pytest tests/test_potbreaker_re.py`
-- **Worker 재생성:** `python scripts/build_worker.py` 후 `cloudflare/worker.js`를 Cloudflare Workers에 배포
+- **Worker 재생성:** `python scripts/build_worker.py` 후 `cloudflare/worker.js`를 Cloudflare Workers에 배포 — **주의: 이 스크립트는 보관된 초기 버전을 만들 뿐이며 운영 배포에 사용하지 마세요.** 운영 변경은 `cloudflare/worker.js` 기준본에 오버레이 델타를 붙이는 방식으로 합니다. 자세한 내용은 [`docs/production-source-of-truth.md`](docs/production-source-of-truth.md)를 따르세요.
 
 **주의:** Python 엔진 실행에는 첫 접속 시 Pyodide 런타임 CDN 다운로드가 필요합니다. 오프닝 4컷과 승패 컷신은 1차 구현용 임시 그래픽입니다.
 
+## 콘텐츠 페이지 (v1.0.94)
+
+- 문의: `/contact` (이메일 rhaxod7784@gmail.com)
+- 심화 공략: `/guide/pot-breaker-re`, `/guide/ginkgo`, `/guide/floor`, `/guide/strategy`
+- 세계관: `/world`
+- 자주 묻는 질문: `/faq`
+- 업데이트 노트: `/updates`
+- 원문: `docs/content/*.md`, 배포본: `cloudflare/adsense-p0-20261211.js`
+
 ## 이전 버전 보존
 
-기존 브라우저 게임을 Android WebView로 패키징한 **v0.16.0** 코드는 아래 문서와 `app/src/main/assets/index.html`에 보존했습니다. 이 APK는 v1.0.0 웹 게임과 별개입니다.
+기존 브라우저 게임을 Android WebView로 패키징한 **v0.16.0** 코드는 아래 문서와 `app/src/main/assets/index.html`에 보존했습니다. 이 APK는 v1.0.94 웹 게임과 별개입니다.
 
 ---
 
@@ -97,7 +108,7 @@ Android 앱에서 생성된 승리 기록은 WebView의 `localStorage`에 저장
 
 브라우저에서 플레이한 기존 WIN 기록과 Android 앱의 WIN 기록은 서로 다른 저장소를 사용하므로 자동으로 이전되지 않습니다.
 
-앱 데이터 삭제 또는 앱 제거 시 Android 앱 내부의 기록도 삭제될 수 있습니다.
+앱 데이터 삭제 또는 Android 앱 제거 시 Android 앱 내부의 기록도 삭제될 수 있습니다.
 
 ## 버전 관리 기준
 
@@ -121,4 +132,3 @@ Android 앱에서 생성된 승리 기록은 WebView의 `localStorage`에 저장
 
 - 브라우저 게임 기준선: `v0.15.0`
 - Android 설치 패키징 추가: `v0.16.0`
-
