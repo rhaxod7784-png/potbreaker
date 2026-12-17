@@ -47,10 +47,10 @@ await setup('keuda',[{id:0,team:0,x:3,y:8,role:'basic'},{id:10,team:1,x:3,y:7,ro
 await clickCell(3,8); let s=await state(); console.log('bite pawn>knight selected',s.abilityIdx,s.count,s.hint);
 check(s.abilityIdx.includes(idx(3,7)),'bite auto-display adjacent knight');
 check(s.landIdx.length===0,'no push landing marker');
-check(s.count.includes('물어뜯기')&&s.count.includes('2회'),'chip 물어뜯기 · 2회');
+check(s.count.includes('물어뜯기')&&s.count.includes('1회'),'chip 물어뜯기 · 1회');
 await page.screenshot({path:'screenshots/floor-bite-auto-390.png'});
 await clickCell(3,7); s=await state();
-check(s.uses[0]===1&&!s.pieces.some(p=>p.id===10)&&s.pieces.some(p=>p.id===0&&p.x===3&&p.y===7),'pawn bit knight, moved in, uses 1/2');
+check(s.uses[0]===1&&!s.pieces.some(p=>p.id===10)&&s.pieces.some(p=>p.id===0&&p.x===3&&p.y===7),'pawn bit knight, moved in, uses 1/1');
 
 // 2 diagonal 1 cell counts (knight bites queen diagonally)
 await setup('keuda',[{id:0,team:0,x:3,y:8,role:'special'},{id:10,team:1,x:4,y:7,role:'queen'},...others]);
@@ -73,22 +73,24 @@ check(s.abilityIdx.includes(idx(5,5)),'bite auto-display neutral crown');
 await clickCell(5,5); s=await state();
 check(s.uses[0]===1&&s.crownOwner===0&&s.crownHolder===0&&s.pieces.some(p=>p.id===0&&p.x===5&&p.y===5),'knight bit neutral crown, claimed');
 
-// 5 pawn bites pawn; count 2->1->0 then blocked + normal hierarchy enforced
+// 5 pawn bites pawn; count 1->0 then blocked + normal hierarchy enforced
 await setup('keuda',[{id:0,team:0,x:3,y:8,role:'basic'},{id:10,team:1,x:3,y:7,role:'basic'},{id:11,team:1,x:4,y:6,role:'special'},...others]);
-await clickCell(3,8); await clickCell(3,7); s=await state();
-check(s.uses[0]===1,'first bite uses=1');
+await clickCell(3,8); s=await state();
+check(s.count.includes('1회'),'chip starts at 1회');
+await clickCell(3,7); s=await state();
+check(s.uses[0]===1&&!s.pieces.some(p=>p.id===10),'first (only) bite uses=1/1');
+// exhausted: adjacent enemy knight, no highlight, tap blocked (normal hierarchy)
 await page.evaluate(()=>{game.team=0;game.phase='playing';game.selected=null;game.armed=false;game.graceUntil=performance.now()+60000;render();});
 await page.waitForTimeout(200);
-await clickCell(3,7); s=await state(); console.log('second bite setup',s.abilityIdx,s.count);
-check(s.abilityIdx.includes(idx(4,6))&&s.count.includes('1회'),'chip decremented to 1회, knight highlighted');
+await clickCell(3,7); s=await state(); console.log('exhausted setup',s.abilityIdx,s.count);
+check(s.abilityIdx.length===0&&s.count.includes('모두 사용'),'exhausted after 1 bite: no bite display, chip spent');
 await clickCell(4,6); s=await state();
-check(s.uses[0]===2&&!s.pieces.some(p=>p.id===11),'second bite (pawn>knight) uses=2/2');
-// exhausted: adjacent enemy knight, no highlight, tap blocked (normal hierarchy)
-await setup('keuda',[{id:0,team:0,x:3,y:8,role:'basic'},{id:10,team:1,x:3,y:7,role:'special'},...others],{uses:[2,0,0,0]});
+check(s.uses[0]===1&&s.pieces.some(p=>p.id===11)&&s.pieces.some(p=>p.id===0&&p.x===3&&p.y===7),'exhausted tap blocked, normal hierarchy pawn-vs-knight enforced');
+await setup('keuda',[{id:0,team:0,x:3,y:8,role:'basic'},{id:10,team:1,x:3,y:7,role:'special'},...others],{uses:[1,0,0,0]});
 await clickCell(3,8); s=await state();
-check(s.abilityIdx.length===0&&s.count.includes('모두 사용'),'exhausted: no bite display, chip spent');
+check(s.abilityIdx.length===0&&s.count.includes('모두 사용'),'preset uses=1: no bite display, chip spent');
 await clickCell(3,7); s=await state();
-check(s.uses[0]===2&&s.pieces.some(p=>p.id===10)&&s.pieces.some(p=>p.id===0&&p.x===3&&p.y===8),'exhausted tap blocked, normal hierarchy pawn-vs-knight enforced');
+check(s.uses[0]===1&&s.pieces.some(p=>p.id===10)&&s.pieces.some(p=>p.id===0&&p.x===3&&p.y===8),'preset exhausted tap blocked, normal hierarchy enforced');
 
 // 6 TWO cells away: not highlighted, tap blocked (range = one cell only)
 await setup('keuda',[{id:0,team:0,x:3,y:8,role:'basic'},{id:10,team:1,x:3,y:6,role:'special'},...others]);

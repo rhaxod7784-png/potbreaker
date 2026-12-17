@@ -1,4 +1,4 @@
-import worker from "../build/production-keuda-bite-v1.0.94.mjs";
+import worker from "../build/production-keuda-bite1-v1.0.94.mjs";
 const env={POTBREAKER_DB:{prepare:()=>({bind:()=>({all:async()=>({results:[]}),first:async()=>null,run:async()=>({})}),all:async()=>({results:[]}),first:async()=>null})}};
 const SITE="https://potbreaker.com";
 const PAGES=["/","/en","/ja","/zh","/ginkgo","/ginkgo/en","/ginkgo/ja","/ginkgo/zh","/about","/en/about","/ja/about","/zh/about","/privacy","/en/privacy","/ja/privacy","/zh/privacy","/floor","/guide","/contact","/guide/pot-breaker-re","/guide/ginkgo","/guide/floor","/guide/strategy","/world","/faq","/updates"];
@@ -23,8 +23,9 @@ for(const p of PAGES){
  check(body.includes("pb-no-plabel-20261217-css")===(p==="/floor"),`${p} no-plabel css scope`);
  if(p==="/floor") check(body.includes("#board .cell .team-mark{display:none!important}"),"team-mark hidden rule");
  check(body.includes("pb-keuda-bite-20261217")===["/floor","/guide/floor","/guide/strategy"].includes(p),`${p} keuda-bite scope`);
+ check(body.includes("pb-keuda-bite1-20261217")===["/floor","/guide/floor","/guide/strategy"].includes(p),`${p} keuda-bite1 scope`);
  check(!body.includes("박치기"),`${p} no push text left`);
- if(p==="/floor"){check(body.includes("biteOptions")&&!body.includes("pushOptions"),"bite replaces push");check(body.includes("keuda:2"),"keuda limit 2");check(body.includes("물어뜯기 · 한 칸 격파 · 2회"),"bite label");}
+ if(p==="/floor"){check(body.includes("biteOptions")&&!body.includes("pushOptions"),"bite replaces push");check(body.includes("keuda:1"),"keuda limit 1");check(body.includes("물어뜯기 · 한 칸 격파 · 1회"),"bite label 1회");check(!body.includes("물어뜯기 · 2회")&&!body.includes("Bite · Twice")&&!body.includes("克达每局可使用2次"),"no bite x2 text left");}
  if(HOME.includes(p)){
    check((body.match(/id="openIntro"/g)||[]).length===1,`${p} exactly one #openIntro`);
    if(p==="/") check(body.includes("꾹: 기모으기"),"charge help kept");

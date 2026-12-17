@@ -1,5 +1,5 @@
 // Potbreaker Floor AI-vs-AI simulation (2026-12-17 keuda bite).
-// before = live push x3, after = bite x2 (1 cell, hierarchy ignored).
+// before = push x3, after = bite x1 (Jang 2026-12-17 16:50; was x2 in #252).
 // Core rules FIXED (never varied here): 11x11, 4 factions, king centre (5,5),
 // 30 rounds (overtime: first claim), pawn6+knight3+queen1, blessings
 // extra-turn x4 + pawn x2 hidden in central 7x7 minus centre, holder at end wins.
@@ -52,7 +52,7 @@ const BASE = {
   hoQueenAdjacent: false,     // queen must be adjacent to the claiming knight
   hoQueenMaxDist: 1,          // if hoQueenAdjacent, queen within this Chebyshev distance of knight
   keudaPushDist: 1,           // shove distance in cells
-  keudaBite: false,           // bite x2 replaces push: 1-cell capture regardless of hierarchy
+  keudaBite: false,           // bite (x1 since 2026-12-17 16:50) replaces push: 1-cell capture regardless of hierarchy
   keudaCharge: false,         // pusher advances into target cell (capture if beyond blocked)
   // AI scoring for new abilities (shipped in overlay aiScore/queueAI too)
   leapPenalty: 10, pushPenalty: 0,
@@ -611,6 +611,6 @@ if (require.main === module) {
   const which = process.argv[4] || 'all';
   const live = { ...BASE, mode: 'new', keudaUses: 3, keudaPushCaptureBlocked: true, keudaCharge: true, keudaPushDist: 2, yiMode: 'revive', yiUses: 3, reviveScore: 55, hoRange: 1, hoShockwave: false, hoQueenAdjacent: true };
   if (which === 'before' || which === 'all') run(n, seed, live, 'before-push-x3-live');
-  if (which === 'after' || which === 'all') run(n, seed, { ...live, keudaBite: true, keudaUses: 2 }, 'after-bite-x2');
+  if (which === 'after' || which === 'all') run(n, seed, { ...live, keudaBite: true, keudaUses: 1 }, 'after-bite-x1');
 }
 module.exports = { BASE, playGame, run, mulberry32 };
