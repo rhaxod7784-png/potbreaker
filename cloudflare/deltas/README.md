@@ -1,6 +1,6 @@
 # 라이브 체인 델타 아카이브 (2026-12-26 통합)
 
-현 라이브 번들(`cloudflare/live/worker-live.js`, v1.0.95, SHA `0bfa8810…`)에 누적된 오버레이 델타를 배포 순서대로 보관한다.
+현 라이브 번들(`cloudflare/live/parts/worker.part-* (조립본 worker-live.js)`, v1.0.95, SHA `0bfa8810…`)에 누적된 오버레이 델타를 배포 순서대로 보관한다.
 각 델타는 `worker_default.fetch`를 감싸는 needle-checked 텍스트 패치이며, 실행 순서는 래핑 역순(마지막 델타가 먼저 요청을 본다)이라 순서 자체가 의미론이다.
 베이스(esbuild 번들) + 2026-11 SEO/테마/광고 품질 오버레이는 이 아카이브에 없고 정본 번들 안에만 있다.
 

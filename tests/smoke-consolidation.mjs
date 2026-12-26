@@ -15,7 +15,8 @@ const check = (name, ok, detail = "") => {
 
 // 1. Canonical bundle SHA/bytes == MANIFEST
 const manifest = JSON.parse(readFileSync(join(root, "cloudflare/live/MANIFEST.json"), "utf8"));
-const bundle = readFileSync(join(root, "cloudflare/live/worker-live.js"));
+const _parts = readdirSync(join(root, "cloudflare/live/parts")).filter(f => f.startsWith("worker.part-")).sort();
+const bundle = Buffer.concat(_parts.map(f => readFileSync(join(root, "cloudflare/live/parts", f))));
 const sha = createHash("sha256").update(bundle).digest("hex");
 check("bundle sha256 == MANIFEST", sha === manifest.sha256, sha.slice(0, 12));
 check("bundle bytes == MANIFEST", bundle.length === manifest.bytes, String(bundle.length));

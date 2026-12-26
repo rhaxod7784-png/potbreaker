@@ -6,7 +6,7 @@ Jang 지시 "게임 소스와 에셋들 모아서 보강해봐 / 전체 다"에 
 ## 현황
 
 - 라이브: potbreaker.com v1.0.95, 4게임(RE·깅코·플로어·야근 브레이커).
-  정본 번들 `cloudflare/live/worker-live.js` 7,669,587B,
+  정본 번들 `cloudflare/live/parts/worker.part-* (조립본 worker-live.js)` 7,669,587B,
   SHA256 `0bfa881017f54f721d79e55d03199af595c046ee3a4547b6fa9a37683d61e005`
   (2026-12-26 라이브에서 GET으로 수신, `cloudflare/live/MANIFEST.json` 참조).
 - 기존 repo main의 `cloudflare/worker.js`는 2026-12-05 보관본이라 현 라이브를
@@ -41,7 +41,7 @@ node_modules 실물 86.6 MiB / 기타 이미지 66.7 MiB / 소스·문서·테�
 ## 이 통합이 repo에 넣는 것
 
 ```
-cloudflare/live/worker-live.js   정본 라이브 번들 (바이트 동일, 포맷 금지)
+cloudflare/live/parts/worker.part-* (조립본 worker-live.js)   정본 라이브 번들 (바이트 동일, 포맷 금지)
 cloudflare/live/MANIFEST.json    sha256·bytes·version·베이스 체인·바인딩
 cloudflare/assets/manifest.json  추출 이미지 60개 목록 (해시·치수·오프셋·구간)
 cloudflare/assets/*.b64.txt      이미지 60개 base64 텍스트 (스냅샷 푸시 UTF-8 전용)

@@ -1,6 +1,6 @@
 ## 정본 소스 (2026-12-26 통합)
 
-라이브(potbreaker.com v1.0.95)의 정본은 **`cloudflare/live/worker-live.js`**다.
+라이브(potbreaker.com v1.0.95)의 정본은 **`cloudflare/live/parts/worker.part-* (조립본 worker-live.js)`**다.
 2026-12-26 라이브에서 수신한 바이트 그대로이며, SHA256·크기·베이스 체인은
 `cloudflare/live/MANIFEST.json`에 있다. 기존 `cloudflare/worker.js`는
 2026-12-05 보관본으로 현 라이브를 재현할 수 없으니 수정·배포 기준으로 쓰지 마라.
