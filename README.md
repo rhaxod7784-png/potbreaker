@@ -1,3 +1,27 @@
+## 정본 소스 (2026-12-26 통합)
+
+라이브(potbreaker.com v1.0.95)의 정본은 **`cloudflare/live/worker-live.js`**다.
+2026-12-26 라이브에서 수신한 바이트 그대로이며, SHA256·크기·베이스 체인은
+`cloudflare/live/MANIFEST.json`에 있다. 기존 `cloudflare/worker.js`는
+2026-12-05 보관본으로 현 라이브를 재현할 수 없으니 수정·배포 기준으로 쓰지 마라.
+
+- **포맷 금지**: 정본 번들은 CRLF/LF 혼합이고 오버레이 델타가 정확한 문자열을
+  전제(needle-checked)한다. 포매터나 줄바꿈 정규화를 돌리면 SHA가 깨진다
+  (`.gitattributes`가 `cloudflare/live/*` 변환을 막는다).
+- 재빌드: `node scripts/build.mjs` — 정본을 `build/worker.js`로 복사하고
+  MANIFEST SHA와 대조해 불일치 시 실패한다.
+- 검증: `node tests/smoke-consolidation.mjs` (오프라인),
+  `python3 scripts/verify_live.py` (읽기 전용 라이브 대조: 번들 SHA·라우트·sitemap 28).
+- 에셋: 번들에서 추출한 이미지 60개가 `cloudflare/assets/`에 base64 텍스트로 있다.
+  `python3 scripts/extract_assets.py`로 복원·해시 검증한다.
+- 델타 이력: `cloudflare/deltas/`에 라이브 체인 델타 24종이 배포 순서대로 있다.
+- 배포: 새 오버레이 델타를 export 앵커 앞에 삽입하는 기존 방식을 유지하고,
+  `scripts/deploy_one_exec.py`(한 번의 exec, 베이스 SHA 가드)로 배포한 뒤
+  라이브를 다시 받아 정본과 MANIFEST를 함께 갱신한다. 배포는 Jang 승인 사항이다.
+- 배경·인벤토리·obsolete 목록: `docs/consolidation-20261226.md`.
+
+---
+
 # POT BREAKER RE : CBZP — v1.0.0
 
 > **운영 기준본:** `cloudflare/worker.js`는 2026-11-22에 Cloudflare에서 내려받은 실제 운영 Worker와 일치합니다. 이전 `scripts/build_worker.py`는 보관된 초기 버전을 생성하므로 운영 배포에 사용하지 마세요. 운영 동기화·검증 방법은 [`docs/production-source-of-truth.md`](docs/production-source-of-truth.md)를 따릅니다.
