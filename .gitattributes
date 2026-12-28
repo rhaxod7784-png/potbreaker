@@ -1,0 +1,4 @@
+# Canonical live bundle: CRLF/LF mixed. Any line-ending conversion breaks its SHA256
+# and the needle-checked delta chain. Never normalize, never format.
+cloudflare/live/* -text
+cloudflare/assets/*.b64.txt -text
