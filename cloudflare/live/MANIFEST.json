@@ -1,9 +1,9 @@
 {
   "file": "cloudflare/live/worker-live.js",
-  "sha256": "0bfa881017f54f721d79e55d03199af595c046ee3a4547b6fa9a37683d61e005",
-  "bytes": 7669587,
+  "sha256": "d6f97121b95721782a29a8486fd84e124a2d26215cc012552866b1cd68eb8c59",
+  "bytes": 5659049,
   "version": "v1.0.95",
-  "fetched": "2026-12-26",
+  "fetched": "2026-12-28",
   "source": "Cloudflare Worker 'potbreaker' live script (GET /accounts/{id}/workers/scripts/potbreaker, worker.js part)",
   "base_chain": [
     {
@@ -21,6 +21,10 @@
     {
       "step": "adsense-content (2026-12-26) = current live",
       "sha256": "0bfa881017f54f721d79e55d03199af595c046ee3a4547b6fa9a37683d61e005"
+    },
+    {
+      "step": "dead-code removal (2026-12-28): overtime-art overlay removed, duplicate images deduped; route responses byte-identical",
+      "sha256": "d6f97121b95721782a29a8486fd84e124a2d26215cc012552866b1cd68eb8c59"
     }
   ],
   "bindings": [
@@ -32,6 +36,6 @@
   "compatibility_date": null,
   "line_endings": "CRLF/LF mixed (CRLF 3966 / LF 3405). DO NOT FORMAT, do not normalize line endings, do not run prettier/eslint --fix on this file: any byte change breaks the SHA and the needle-checked delta chain. .gitattributes marks cloudflare/live/* as -text.",
   "note": "Canonical live bundle. Rebuild = byte-identical copy (scripts/build.mjs asserts SHA vs this manifest). Future changes: append a new overlay delta before the export anchor, deploy, re-fetch live, replace this file + manifest together.",
-  "storage": "parts/worker.part-000..007 (1,000,000B chunks; GitHub push 413 limit). Assemble: cat parts in order = worker-live.js, sha256 must match.",
+  "storage": "parts/worker.part-000..007 (8 chunks; GitHub push 413 limit). Assemble: cat parts in order = worker-live.js, sha256 must match.",
   "parts": 8
 }
