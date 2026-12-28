@@ -1,7 +1,7 @@
 {
   "file": "cloudflare/live/worker-live.js",
-  "sha256": "d6f97121b95721782a29a8486fd84e124a2d26215cc012552866b1cd68eb8c59",
-  "bytes": 5659049,
+  "sha256": "6af72d619a9f2921dc6615cfe424805039abe12a8a52d0a880a37101b9d0a503",
+  "bytes": 5901094,
   "version": "v1.0.95",
   "fetched": "2026-12-28",
   "source": "Cloudflare Worker 'potbreaker' live script (GET /accounts/{id}/workers/scripts/potbreaker, worker.js part)",
@@ -25,6 +25,10 @@
     {
       "step": "dead-code removal (2026-12-28): overtime-art overlay removed, duplicate images deduped; route responses byte-identical",
       "sha256": "d6f97121b95721782a29a8486fd84e124a2d26215cc012552866b1cd68eb8c59"
+    },
+    {
+      "step": "overtime pixel pathetic conversion + pixelfx MIT effects (2026-12-28)",
+      "sha256": "6af72d619a9f2921dc6615cfe424805039abe12a8a52d0a880a37101b9d0a503"
     }
   ],
   "bindings": [
